@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAYBOOKS — Tu sistema de crecimiento</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #0D1117;
+      --surface:   #161B22;
+      --surface2:  #21262D;
+      --border:    #30363D;
+      --text:      #F0EDE4;
+      --muted:     #8B949E;
+      --lime:      #CAFF00;
+      --coral:     #FF7F50;
+      --ff-display: 'Bebas Neue', sans-serif;
+      --ff-body:    'Plus Jakarta Sans', sans-serif;
+      --ff-mono:    'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--ff-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(13, 17, 23, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-wordmark {
+      font-family: var(--ff-display);
+      font-size: 26px;
+      color: var(--text);
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    nav {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 8px;
+      margin-left: auto; margin-right: 16px;
+    }
+    .nav-link {
+      font-family: var(--ff-body); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--muted);
+      padding: 8px 14px; border-radius: 4px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: color 0.18s, border-color 0.18s;
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--text); border-color: rgba(202,255,0,0.3); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--lime); color: var(--bg);
+      font-family: var(--ff-body); font-size: 13px; font-weight: 600;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 10px 22px; border-radius: 4px;
+      text-decoration: none; transition: opacity 0.18s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 140px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-noise {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    /* Glow accent */
+    .hero-glow {
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(202,255,0,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--lime);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-headline {
+      font-family: var(--ff-display);
+      font-size: clamp(56px, 9vw, 120px);
+      line-height: 0.93;
+      letter-spacing: 0.02em;
+      max-width: 900px;
+      margin-bottom: 32px;
+    }
+
+    .hero-headline .accent { color: var(--lime); }
+
+    .hero-sub {
+      font-size: clamp(16px, 1.8vw, 20px);
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    .cta-group {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--lime); color: var(--bg);
+      font-family: var(--ff-body); font-size: 15px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 16px 32px; border-radius: 4px;
+      text-decoration: none; transition: opacity 0.18s, transform 0.18s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text);
+      font-family: var(--ff-body); font-size: 13px; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 14px 24px; border-radius: 4px;
+      border: 1px solid var(--border);
+      text-decoration: none; transition: border-color 0.18s, color 0.18s;
+    }
+    .btn-ghost:hover { border-color: var(--lime); color: var(--lime); }
+
+    .hero-metrics {
+      display: flex; flex-wrap: wrap; gap: 40px;
+      margin-top: 72px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-item .value {
+      font-family: var(--ff-display);
+      font-size: 40px;
+      color: var(--lime);
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    .metric-item .label {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    /* ── VIDEO ── */
+    #video {
+      padding: 100px 40px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--lime);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      margin-bottom: 20px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    /* Grid de videos */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 960px;
+    }
+
+    .video-card {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.2s;
+    }
+    .video-card:hover { border-color: rgba(202,255,0,0.3); }
+
+    .video-card video,
+    .video-card iframe {
+      width: 100%; display: block;
+    }
+
+    .video-card-label {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--surface2);
+      border-top: 1px solid var(--border);
+    }
+
+    .video-card-label span {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .video-card-label .tag-type {
+      color: var(--lime);
+      background: rgba(202,255,0,0.1);
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    /* Placeholder */
+    .video-placeholder {
+      width: 100%;
+      aspect-ratio: 9/16;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px;
+      background: var(--surface2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .video-placeholder .play-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--lime);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.18s;
+    }
+
+    .video-card:hover .play-icon { transform: scale(1.1); }
+
+    .video-placeholder .play-icon svg { margin-left: 4px; }
+
+    .video-placeholder p {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── SISTEMAS ── */
+    #sistemas {
+      padding: 100px 40px;
+    }
+
+    .sistemas-header {
+      max-width: 640px;
+      margin-bottom: 64px;
+    }
+
+    .sistemas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 960px;
+    }
+
+    .sistema-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .sistema-card:hover { border-color: rgba(202,255,0,0.35); }
+
+    .sistema-card .num {
+      position: absolute; top: 20px; right: 24px;
+      font-family: var(--ff-display);
+      font-size: 72px;
+      color: var(--surface2);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .sistema-card .icon {
+      margin-bottom: 20px;
+    }
+
+    .sistema-card .card-title {
+      font-family: var(--ff-display);
+      font-size: 22px;
+      color: var(--lime);
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .sistema-card .card-desc {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.7;
+      max-width: 300px;
+    }
+
+    .sistema-card--wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 32px;
+      align-items: start;
+    }
+
+    .sistema-card--wide .num {
+      position: static;
+      font-size: 56px;
+      color: var(--surface2);
+      grid-row: 1 / 4;
+      align-self: center;
+    }
+
+    .sistema-card--wide .card-desc { max-width: 640px; }
+
+    /* ── SERVICIOS EXTRA ── */
+    #servicios-extra {
+      padding: 100px 40px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 960px;
+      margin-top: 48px;
+    }
+
+    .extra-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s;
+    }
+    .extra-card:hover { border-color: rgba(202,255,0,0.3); }
+
+    .extra-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(202,255,0,0.08);
+      border: 1px solid rgba(202,255,0,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .extra-title {
+      font-family: var(--ff-display);
+      font-size: 20px;
+      color: var(--lime);
+      letter-spacing: 0.02em;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .extra-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+      flex: 1;
+    }
+
+    .extra-location {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--coral);
+      background: rgba(255,127,80,0.08);
+      border: 1px solid rgba(255,127,80,0.2);
+      border-radius: 100px;
+      padding: 3px 10px;
+      display: inline-block;
+      width: fit-content;
+      margin: 0;
+    }
+
+    /* ── CIERRE ── */
+    #cierre {
+      padding: 120px 40px;
+      text-align: center;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cierre-glow {
+      position: absolute; bottom: -200px; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(202,255,0,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cierre-headline {
+      font-family: var(--ff-display);
+      font-size: clamp(40px, 6vw, 80px);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .cierre-headline .accent { color: var(--lime); }
+
+    .cierre-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+
+    /* ── WHATSAPP STICKY ── */
+    .wa-sticky {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    }
+
+    .wa-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: #fff;
+      font-family: var(--ff-body); font-size: 14px; font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 14px 24px; border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(37, 211, 102, 0.35);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .wa-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(37, 211, 102, 0.45);
+    }
+
+    .wa-btn svg { flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 24px 40px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    footer .logo-row {
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    footer .copy {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── RESPONSIVE ── */
+    /* ── PROCESO ── */
+    #proceso {
+      padding: 100px 40px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .proceso-steps {
+      max-width: 720px;
+      margin-top: 56px;
+    }
+
+    .paso {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .paso--highlight {
+      background: rgba(202,255,0,0.03);
+      border: 1px solid rgba(202,255,0,0.2);
+      border-radius: 8px;
+      padding: 24px;
+      grid-template-columns: 48px 1fr;
+    }
+
+    .paso-num {
+      font-family: var(--ff-display);
+      font-size: 40px;
+      color: var(--surface2);
+      line-height: 1;
+      padding-top: 4px;
+    }
+
+    .paso--highlight .paso-num {
+      color: rgba(202,255,0,0.3);
+    }
+
+    .paso-tag {
+      display: inline-block;
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+
+    .paso-title {
+      font-family: var(--ff-display);
+      font-size: 22px;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+
+    .paso-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .paso-desc strong { color: var(--text); }
+
+    .paso-note {
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      color: var(--lime);
+      letter-spacing: 0.08em;
+      margin-top: 10px;
+      opacity: 0.7;
+    }
+
+    .paso-connector {
+      width: 1px;
+      height: 40px;
+      background: var(--border);
+      margin: 8px 0 8px 27px;
+    }
+
+    /* ── CASOS DE USO ── */
+    #casos {
+      padding: 100px 40px;
+    }
+
+    .industria-selector {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      margin: 40px 0 48px;
+      max-width: 960px;
+    }
+
+    .ind-btn {
+      font-family: var(--ff-body); font-size: 13px; font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 10px 20px; border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted);
+      cursor: pointer; transition: all 0.18s;
+    }
+    .ind-btn:hover { border-color: rgba(202,255,0,0.4); color: var(--text); }
+    .ind-btn.active {
+      background: var(--lime); color: var(--bg);
+      border-color: var(--lime); font-weight: 700;
+    }
+
+    .caso-panel {
+      max-width: 960px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .caso-intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin-bottom: 16px;
+    }
+
+    .caso-intro .caso-pre {
+      font-family: var(--ff-mono); font-size: 10px;
+      color: var(--lime); letter-spacing: 0.14em;
+      margin-bottom: 8px;
+    }
+
+    .caso-intro p {
+      font-size: 15px; color: var(--text); line-height: 1.7;
+    }
+
+    .caso-intro p strong { color: var(--lime); }
+
+    .icp-box {
+      background: rgba(202,255,0,0.04);
+      border: 1px solid rgba(202,255,0,0.2);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+    }
+
+    .icp-box .icp-head {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .icp-badge {
+      font-family: var(--ff-mono); font-size: 10px;
+      letter-spacing: 0.12em; color: var(--bg);
+      background: var(--lime);
+      padding: 3px 10px; border-radius: 100px;
+    }
+
+    .icp-def {
+      font-size: 12px; color: var(--muted);
+      font-style: italic; line-height: 1.5;
+    }
+
+    .icp-box .icp-desc {
+      font-size: 14px; color: var(--text); line-height: 1.7;
+    }
+
+    .caso-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .caso-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .caso-col .col-label {
+      font-family: var(--ff-mono); font-size: 10px;
+      color: var(--lime); letter-spacing: 0.12em;
+      margin-bottom: 16px;
+    }
+
+    .caso-col ul {
+      list-style: none; padding: 0;
+    }
+
+    .caso-col ul li {
+      font-size: 13px; color: var(--muted);
+      line-height: 1.6; padding: 5px 0;
+      border-bottom: 1px solid var(--surface2);
+      display: flex; gap: 8px; align-items: flex-start;
+    }
+    .caso-col ul li:last-child { border-bottom: none; }
+    .caso-col ul li::before {
+      content: "→"; color: var(--lime);
+      font-size: 11px; flex-shrink: 0; margin-top: 2px;
+    }
+
+    .caso-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .caso-metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      text-align: center;
+    }
+
+    .caso-metric .m-val {
+      font-family: var(--ff-display);
+      font-size: 36px; color: var(--lime);
+      letter-spacing: 0.03em; line-height: 1;
+    }
+
+    .caso-metric .m-label {
+      font-family: var(--ff-mono); font-size: 10px;
+      color: var(--muted); letter-spacing: 0.1em;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .caso-grid { grid-template-columns: repeat(2, 1fr); }
+      .caso-grid .caso-col:nth-child(n+3) { display: none; }
+      .caso-metrics { grid-template-columns: repeat(2, 1fr); }
+      .industria-selector { gap: 8px; }
+    }
+
+    /* ── POR QUÉ ES ORO ── */
+    #oro {
+      padding: 100px 40px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .oro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 960px;
+      margin-top: 48px;
+    }
+
+    .oro-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 32px 28px;
+      transition: border-color 0.2s;
+    }
+    .oro-card:hover { border-color: rgba(202,255,0,0.3); }
+
+    .oro-card .oro-num {
+      font-family: var(--ff-mono);
+      font-size: 11px;
+      color: var(--lime);
+      letter-spacing: 0.14em;
+      margin-bottom: 20px;
+    }
+
+    .oro-card .oro-title {
+      font-family: var(--ff-display);
+      font-size: 24px;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .oro-card .oro-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .oro-card .oro-desc strong { color: var(--text); }
+
+    /* ── VS AGENCIA ── */
+    #vs {
+      padding: 100px 40px;
+    }
+
+    .vs-table {
+      max-width: 960px;
+      margin-top: 48px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .vs-head {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.5fr;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .vs-head-cell {
+      padding: 14px 24px;
+      font-family: var(--ff-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .vs-head-cell.ours {
+      color: var(--lime);
+      background: rgba(202,255,0,0.06);
+      border-left: 1px solid rgba(202,255,0,0.2);
+    }
+
+    .vs-row {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.5fr;
+      border-bottom: 1px solid var(--border);
+    }
+    .vs-row:last-child { border-bottom: none; }
+    .vs-row:hover { background: rgba(255,255,255,0.02); }
+
+    .vs-cell {
+      padding: 16px 24px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+    }
+
+    .vs-cell.concept {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .vs-cell.ours {
+      color: var(--lime);
+      font-weight: 600;
+      background: rgba(202,255,0,0.04);
+      border-left: 1px solid rgba(202,255,0,0.15);
+    }
+
+    .vs-cell.bad { color: var(--coral); }
+
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(202,255,0,0.12);
+      border: 1px solid rgba(202,255,0,0.25);
+      color: var(--lime);
+      font-family: var(--ff-mono); font-size: 11px; letter-spacing: 0.1em;
+      padding: 5px 12px; border-radius: 100px;
+      margin-right: 8px; margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      #hero, #proceso, #oro, #vs, #video, #sistemas, #cierre { padding-left: 20px; padding-right: 20px; }
+      .oro-grid { grid-template-columns: 1fr; }
+      .vs-head, .vs-row { grid-template-columns: 1fr 1fr; }
+      .vs-head > :first-child, .vs-row > .concept { display: none; }
+      .sistemas-grid { grid-template-columns: 1fr; }
+      .sistema-card--wide { grid-template-columns: 1fr; }
+      .sistema-card--wide .num { grid-row: auto; font-size: 48px; }
+      .video-grid { grid-template-columns: 1fr; }
+      .extra-grid { grid-template-columns: 1fr; }
+      .hero-metrics { gap: 24px; }
+      .wa-btn span.label { display: none; }
+      .wa-btn { padding: 14px; border-radius: 50%; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      nav .nav-cta { display: none; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">
+      <svg width="32" height="32" viewBox="0 0 80 80" fill="none">
+        <rect width="80" height="80" rx="14" fill="#0D1117"/>
+        <rect x="18" y="16" width="10" height="48" rx="2" fill="#F0EDE4"/>
+        <path d="M28 16 Q58 16 58 31 Q58 46 28 46" fill="none" stroke="#F0EDE4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 22 Q50 22 50 31 Q50 40 28 40" fill="#0D1117"/>
+        <line x1="28" y1="57" x2="55" y2="57" stroke="#CAFF00" stroke-width="7" stroke-linecap="round"/>
+        <polyline points="46,49 56,57 46,65" fill="none" stroke="#CAFF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="nav-wordmark">PLAYBOOKS</span>
+    </a>
+    <div class="nav-links">
+      <a href="#servicios-extra" class="nav-link">Producción de video</a>
+      <a href="#servicios-extra" class="nav-link">Organización de eventos</a>
+    </div>
+    <a href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20Playbooks" class="nav-cta" target="_blank" rel="noopener">
+      Habla con nosotros →
+    </a>
+  </nav>
+
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-glow"></div>
+
+    <p class="hero-label">Sistema de crecimiento para negocios en México</p>
+
+    <h1 class="hero-headline">
+      LAS JUGADAS<br>
+      QUE USAN<br>
+      LOS <span class="accent">GRANDES.</span><br>
+      AHORA SON<br>
+      TUYAS.
+    </h1>
+
+    <p class="hero-sub">
+      Las empresas que dominan su mercado no improvisan. <strong>Tienen sistemas probados para conseguir clientes, crear contenido y medir cada peso invertido.</strong> Eso, ahora en tu negocio.
+    </p>
+
+    <div class="cta-group">
+      <a href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20Playbooks" class="btn-primary" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Habla con nosotros
+      </a>
+      <a href="#video" class="btn-ghost">Ver cómo funciona ↓</a>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="metric-item">
+        <div class="value">2–4%</div>
+        <div class="label">CTR campañas</div>
+      </div>
+      <div class="metric-item">
+        <div class="value">3x</div>
+        <div class="label">ROAS mínimo</div>
+      </div>
+      <div class="metric-item">
+        <div class="value">-30%</div>
+        <div class="label">CPA objetivo</div>
+      </div>
+      <div class="metric-item">
+        <div class="value">1</div>
+        <div class="label">Suscripción. Todo incluido.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CASOS DE USO + QUÉ OBTIENES -->
+  <section id="casos">
+    <p class="section-label">Qué obtienes en concreto</p>
+    <h2 class="section-title">PARA TU<br><span style="color:var(--lime)">INDUSTRIA.</span></h2>
+    <p class="section-sub">Selecciona a qué te dedicas y te mostramos exactamente qué construimos para ti — base de clientes, contenido, campañas y secuencias de venta.</p>
+
+    <div class="industria-selector">
+      <button class="ind-btn active" data-ind="inmobiliaria">Inmobiliaria</button>
+      <button class="ind-btn" data-ind="restaurante">Restaurante / Food</button>
+      <button class="ind-btn" data-ind="clinica">Clínica / Salud</button>
+      <button class="ind-btn" data-ind="hotel">Hotel / Hospitalidad</button>
+      <button class="ind-btn" data-ind="despacho">Despacho / Legal / Contable</button>
+      <button class="ind-btn" data-ind="retail">Tienda Física / Retail</button>
+      <button class="ind-btn" data-ind="ecommerce">E-commerce</button>
+      <button class="ind-btn" data-ind="educacion">Educación / Cursos</button>
+      <button class="ind-btn" data-ind="wellness">Gym / Wellness / Spa</button>
+      <button class="ind-btn" data-ind="construccion">Constructora / Arquitectura</button>
+      <button class="ind-btn" data-ind="b2b">Agencia / Servicios B2B</button>
+      <button class="ind-btn" data-ind="automotriz">Automotriz / Concesionario</button>
+    </div>
+
+    <div class="caso-panel" id="caso-panel"></div>
+  </section>
+
+
+  <!-- POR QUÉ ES ORO -->
+  <section id="oro">
+    <p class="section-label">Por qué funciona</p>
+    <h2 class="section-title">LA EXPERIENCIA<br>DE LAS <span style="color: var(--lime)">GRANDES EMPRESAS</span><br>A TU ALCANCE.</h2>
+
+    <div class="oro-grid">
+
+      <div class="oro-card">
+        <p class="oro-num">01 — EXPERIENCIA REAL</p>
+        <p class="oro-title">EL EQUIPO QUE MUEVE MARCAS GRANDES</p>
+        <p class="oro-desc">El equipo detrás de Playbooks viene de empresas donde el marketing movía millones. <strong>Esos procesos, esa experiencia y esos formatos probados</strong> — ahora están al servicio de tu negocio.</p>
+      </div>
+
+      <div class="oro-card">
+        <p class="oro-num">02 — TODO PROBADO</p>
+        <p class="oro-title">NADA IMPROVISADO CON TU DINERO</p>
+        <p class="oro-desc">Cada formato de ad, cada secuencia de seguimiento, cada tipo de contenido <strong>ya lo probamos antes</strong> en tu industria. Sabes qué funciona porque ya funcionó.</p>
+      </div>
+
+      <div class="oro-card">
+        <p class="oro-num">03 — VELOCIDAD</p>
+        <p class="oro-title">EN DÍAS, NO EN MESES</p>
+        <p class="oro-desc">Una agencia tradicional tarda 3 meses en arrancar. <strong>Nosotros tenemos tu primera campaña activa esta semana</strong> y tu contenido listo en días.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- VS AGENCIA -->
+  <section id="vs">
+    <p class="section-label">La diferencia</p>
+    <h2 class="section-title">PLAYBOOKS<br>VS <span style="color: var(--lime)">AGENCIA TRADICIONAL.</span></h2>
+
+    <div class="vs-table">
+      <div class="vs-head">
+        <div class="vs-head-cell"></div>
+        <div class="vs-head-cell">AGENCIA TRADICIONAL</div>
+        <div class="vs-head-cell ours">PLAYBOOKS</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell concept">Tiempo para arrancar</div>
+        <div class="vs-cell bad">4 – 8 semanas de onboarding</div>
+        <div class="vs-cell ours">3 días</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell concept">Primera campaña activa</div>
+        <div class="vs-cell bad">2 – 3 meses</div>
+        <div class="vs-cell ours">Esta semana</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell concept">Primer contenido entregado</div>
+        <div class="vs-cell bad">3 – 4 semanas</div>
+        <div class="vs-cell ours">En días</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell concept">¿Ves los resultados en tiempo real?</div>
+        <div class="vs-cell bad">PDFs una vez al mes</div>
+        <div class="vs-cell ours">Ves tus campañas, resultados y números en tiempo real — en cualquier momento</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell concept">¿Quién ejecuta tu cuenta?</div>
+        <div class="vs-cell bad">Junior account managers</div>
+        <div class="vs-cell ours">Especialistas con experiencia corporativa</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-cell concept">¿Necesitas contratar más gente?</div>
+        <div class="vs-cell bad">Sí, coordinación interna</div>
+        <div class="vs-cell ours">No. Todo está incluido.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROCESO / TIMELINE -->
+  <section id="proceso">
+    <p class="section-label">Cómo funciona</p>
+    <h2 class="section-title">DEL PRIMER<br>CONTACTO A <span style="color: var(--lime)">TODO LISTO</span><br>EN DÍAS.</h2>
+    <p class="section-sub">Sin onboarding eterno. Sin esperar meses para ver algo. Así es el proceso.</p>
+
+    <div class="proceso-steps">
+
+      <div class="paso">
+        <div class="paso-num">01</div>
+        <div class="paso-body">
+          <div class="paso-tag">MINUTOS</div>
+          <p class="paso-title">BRIEFING AUTOMÁTICO</p>
+          <p class="paso-desc">Respondiste un formulario inteligente que captura todo lo que necesitamos saber de tu negocio. Sin llamadas de discovery. Sin idas y vueltas.</p>
+          <p class="paso-note">— Próximamente disponible directo en esta página</p>
+        </div>
+      </div>
+
+      <div class="paso-connector"></div>
+
+      <div class="paso">
+        <div class="paso-num">02</div>
+        <div class="paso-body">
+          <div class="paso-tag">DÍAS HÁBILES 1–2</div>
+          <p class="paso-title">RECIBES TODO LISTO PARA APROBAR</p>
+          <p class="paso-desc">Ads, correos, contenido y estrategia — entregados en <strong>2 días hábiles</strong> desde que aceptas la propuesta. Videos en <strong>5 días hábiles</strong>. Tú los revisas y apruebas antes de que algo salga.</p>
+        </div>
+      </div>
+
+      <div class="paso-connector"></div>
+
+      <div class="paso">
+        <div class="paso-num">03</div>
+        <div class="paso-body">
+          <div class="paso-tag">SEMANA PREVIA AL ARRANQUE</div>
+          <p class="paso-title">TRABAJAMOS PARA QUE EL DÍA 1 NO HAYA NADA PENDIENTE.</p>
+          <p class="paso-desc">La semana antes de que empiece tu suscripción la usamos para producir, ajustar y que tú apruebes cada pieza. Esa semana es nuestra — para que cuando empieces a pagar, todo ya esté listo para activar.</p>
+        </div>
+      </div>
+
+      <div class="paso-connector"></div>
+
+      <div class="paso paso--highlight">
+        <div class="paso-num">04</div>
+        <div class="paso-body">
+          <div class="paso-tag" style="background: rgba(202,255,0,0.15); color: var(--lime); border-color: rgba(202,255,0,0.3)">DÍA 1 DE TU SUSCRIPCIÓN</div>
+          <p class="paso-title" style="color: var(--lime)">TODO ACTIVO. SOLO PAGAS LO QUE APROBASTE.</p>
+          <p class="paso-desc">El primer día que corres tu suscripción, todo está activo. No pagas por preparación, no pagas por onboarding. <strong>Solo pagas por cosas activas que tú ya viste y aprobaste.</strong></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- VIDEOS -->
+  <section id="video">
+    <p class="section-label">Nuestro trabajo</p>
+    <h2 class="section-title">LO QUE<br><span style="color: var(--lime)">HACEMOS.</span></h2>
+    <p class="section-sub">Ads que corrimos, testimoniales de clientes y contenido que editamos.</p>
+
+    <!--
+      INSTRUCCIONES: Para cada .video-card reemplaza el .video-placeholder por tu video.
+
+      OPCIÓN A — Video local:
+        <video controls poster="portada.jpg" style="aspect-ratio:9/16">
+          <source src="tu-video.mp4" type="video/mp4">
+        </video>
+
+      OPCIÓN B — YouTube (vertical: usa shorts o clip vertical):
+        <div style="aspect-ratio:9/16">
+          <iframe width="100%" height="100%" src="https://www.youtube.com/embed/VIDEO_ID"
+            frameborder="0" allowfullscreen style="display:block;height:100%"></iframe>
+        </div>
+
+      OPCIÓN C — Vimeo:
+        <div style="aspect-ratio:9/16">
+          <iframe width="100%" height="100%" src="https://player.vimeo.com/video/VIDEO_ID"
+            frameborder="0" allowfullscreen style="display:block;height:100%"></iframe>
+        </div>
+
+      Agrega o quita .video-card según cuántos videos tengas.
+    -->
+
+    <div class="video-grid">
+
+      <div class="video-card">
+        <div class="video-placeholder">
+          <div class="play-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0D1117"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <p>Tu video aquí</p>
+        </div>
+        <div class="video-card-label">
+          <span>Ejemplo de trabajo</span>
+          <span class="tag-type">TRABAJO</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-placeholder">
+          <div class="play-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0D1117"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <p>Tu video aquí</p>
+        </div>
+        <div class="video-card-label">
+          <span>Cliente habla</span>
+          <span class="tag-type">TESTIMONIAL</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-placeholder">
+          <div class="play-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0D1117"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <p>Tu video aquí</p>
+        </div>
+        <div class="video-card-label">
+          <span>Campaña pagada</span>
+          <span class="tag-type">ADS</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-placeholder">
+          <div class="play-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0D1117"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <p>Tu video aquí</p>
+        </div>
+        <div class="video-card-label">
+          <span>Ejemplo de trabajo</span>
+          <span class="tag-type">TRABAJO</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-placeholder">
+          <div class="play-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0D1117"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <p>Tu video aquí</p>
+        </div>
+        <div class="video-card-label">
+          <span>Cliente habla</span>
+          <span class="tag-type">TESTIMONIAL</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-placeholder">
+          <div class="play-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0D1117"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <p>Tu video aquí</p>
+        </div>
+        <div class="video-card-label">
+          <span>Campaña pagada</span>
+          <span class="tag-type">ADS</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+  <!-- SERVICIOS ESPECIALIZADOS -->
+  <section id="servicios-extra">
+    <p class="section-label">Servicios adicionales</p>
+    <h2 class="section-title">SERVICIOS<br><span style="color:var(--lime)">ESPECIALIZADOS.</span></h2>
+    <p class="section-sub">No están incluidos en la suscripción base — son servicios que puedes contratar por separado cuando los necesites.</p>
+
+    <div class="extra-grid">
+
+      <div class="extra-card">
+        <div class="extra-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CAFF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/>
+          </svg>
+        </div>
+        <p class="extra-title">SESIONES DE FOTO Y VIDEO</p>
+        <p class="extra-desc">Sesión profesional en tu negocio o locación. Fotos de producto, espacio, equipo y marca. Video para redes, ads y web.</p>
+        <p class="extra-location">CDMX y zona metropolitana</p>
+      </div>
+
+      <div class="extra-card">
+        <div class="extra-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CAFF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23,7 16,12 23,17"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+          </svg>
+        </div>
+        <p class="extra-title">PRODUCCIÓN DE TESTIMONIALES Y VIDEOS DE MARCA</p>
+        <p class="extra-desc">Grabación y edición de testimoniales de clientes, videos institucionales, casos de éxito en video y brand films.</p>
+        <p class="extra-location">CDMX y zona metropolitana</p>
+      </div>
+
+      <div class="extra-card">
+        <div class="extra-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CAFF00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <p class="extra-title">ORGANIZACIÓN DE EVENTOS</p>
+        <p class="extra-desc">Planeación y ejecución de eventos de marca, lanzamientos, activaciones y experiencias para clientes. Concepto, logística y producción.</p>
+        <p class="extra-location">CDMX y zona metropolitana</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CIERRE -->
+  <section id="cierre">
+    <div class="cierre-glow"></div>
+
+    <h2 class="cierre-headline">
+      TU NEGOCIO PUEDE<br>CRECER DE FORMA<br>
+      <span class="accent">PREDECIBLE.</span>
+    </h2>
+
+    <p class="cierre-sub">Habla con nosotros hoy. Sin formularios, sin esperas.</p>
+
+    <a href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20Playbooks" class="btn-primary" style="font-size: 16px; padding: 18px 40px;" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Hablar por WhatsApp
+    </a>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo-row">
+      <svg width="24" height="24" viewBox="0 0 80 80" fill="none">
+        <rect width="80" height="80" rx="14" fill="#0D1117"/>
+        <rect x="18" y="16" width="10" height="48" rx="2" fill="#F0EDE4"/>
+        <path d="M28 16 Q58 16 58 31 Q58 46 28 46" fill="none" stroke="#F0EDE4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 22 Q50 22 50 31 Q50 40 28 40" fill="#0D1117"/>
+        <line x1="28" y1="57" x2="55" y2="57" stroke="#CAFF00" stroke-width="7" stroke-linecap="round"/>
+        <polyline points="46,49 56,57 46,65" fill="none" stroke="#CAFF00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span style="font-family: var(--ff-display); font-size: 18px; letter-spacing: 0.05em; color: var(--text)">PLAYBOOKS</span>
+    </div>
+    <span class="copy">© 2026 PLAYBOOKS · TU SISTEMA DE CRECIMIENTO</span>
+  </footer>
+
+
+  <!-- WHATSAPP STICKY -->
+  <div class="wa-sticky">
+    <a href="https://wa.me/52XXXXXXXXXX?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20Playbooks" class="wa-btn" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      <span class="label">Hablar por WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+  const ICP_DEF = "ICP = Perfil de Cliente Ideal. La definición exacta de quién tiene el problema que tú resuelves, puede pagarte y tiene más probabilidad de cerrar. Sin ICP, gastas en publicidad para la persona equivocada.";
+
+  const industrias = {
+    ecommerce: {
+      nombre: "E-commerce",
+      prospecting: "Con IA rastreamos compradores frecuentes de tu categoría en redes, marketplaces y bases públicas. Construimos listas segmentadas por interés, poder adquisitivo y comportamiento de compra — sin depender solo de los anuncios.",
+      icp: "Lo definimos y optimizamos contigo según tu ticket promedio, categoría de producto y mercado. Ejemplo típico: compradores recurrentes de 25–45 años con historial de compra online en tu nicho.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Listas de compradores de tu categoría", "Segmentación por comportamiento e interés", "Contactos de empresas para ventas B2B", "Prospectos abandonados de competidores"] },
+        { label: "CONTENIDO Y BRAND", items: ["Edición de fotos y videos del producto", "Diseño de piezas para catálogo y redes", "Contenido visual de estilo de vida", "Materiales para lanzamientos y temporadas"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["Campañas de catálogo en Meta e Instagram", "Google Shopping y Performance Max", "Retargeting de carritos y páginas de producto", "Campañas de temporada: Hot Sale, Buen Fin, Navidad"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Bienvenida con oferta de primera compra", "Recuperación de carrito abandonado (3 emails)", "Emails de objeción para indecisos", "Reactivación de compradores que no volvieron"] },
+      ],
+      metrics: [{ val:"3–5x", label:"ROAS catálogo" }, { val:"-40%", label:"Carritos recuperados" }, { val:"2–4%", label:"CTR" }, { val:"2 días", label:"Entrega ads y correos" }]
+    },
+    educacion: {
+      nombre: "Educación / Cursos",
+      prospecting: "Con IA buscamos personas con historial de consumo de contenido educativo online, profesionales que buscan certificaciones y empresas que pagan capacitación a sus equipos — usando datos públicos de LinkedIn, foros y comunidades.",
+      icp: "Lo definimos contigo. Ejemplo: profesionales de 28–45 años que buscan subir de nivel, cambiar de carrera o certificarse; o empresas que capacitan equipos y necesitan un proveedor confiable.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Listas de profesionales por área y nivel", "Empresas que invierten en capacitación", "Comunidades de tu nicho educativo", "Prospectos de competidores directos"] },
+        { label: "CONTENIDO Y BRAND", items: ["Edición de videos de clases y demos", "Diseño de identidad visual del curso o academia", "Piezas educativas para redes (gancho de venta)", "Materiales de lanzamiento y reapertura"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["Lead ads para inscripciones directas", "Retargeting a visitantes del landing", "Campañas de lanzamiento y reapertura", "Google Ads por búsquedas de certificación"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Secuencia de lead magnet a inscripción", "Emails de objeción (precio, tiempo, duda)", "Seguimiento a prospectos que no cerraron", "Secuencia de urgencia para cierres de inscripción"] },
+      ],
+      metrics: [{ val:"-35%", label:"Costo por inscripción" }, { val:"2–4%", label:"CTR campañas" }, { val:"+50%", label:"Leads calificados" }, { val:"2 días", label:"Entrega ads y correos" }]
+    },
+    wellness: {
+      nombre: "Gym / Wellness / Spa",
+      prospecting: "Con IA buscamos personas en tu zona con intereses en salud, bienestar y fitness — usando datos públicos de redes, apps de salud y registros locales. También empresas que ofrecen wellness a sus empleados.",
+      icp: "Lo definimos contigo. Ejemplo: adultos de 25–50 años en un radio de 10 km con hábitos activos o que quieren empezarlos; empresas que buscan beneficios de bienestar para su equipo.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Perfiles de tu zona con interés en fitness", "Empresas locales para convenios corporativos", "Prospectos de gimnasios cerrados o sin actividad", "Listas segmentadas por objetivo (peso, estrés, etc.)"] },
+        { label: "CONTENIDO Y BRAND", items: ["Edición de fotos y videos de instalaciones", "Diseño con transformaciones y resultados de clientes", "Piezas de tips y bienestar para redes", "Materiales de membresías y paquetes"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["Ads locales por radio geográfico y objetivo", "Campañas de enero (año nuevo) y temporadas", "Retargeting a visitantes del sitio", "Lead ads con oferta de primera clase o prueba"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Secuencia de primera visita a membresía", "Emails de oferta para indecisos", "Reactivación de exmembers", "Secuencia de renovación antes del vencimiento"] },
+      ],
+      metrics: [{ val:"+35%", label:"Nuevos miembros digital" }, { val:"-20%", label:"Churn con reactivación" }, { val:"2–4%", label:"CTR" }, { val:"2 días", label:"Entrega ads y correos" }]
+    },
+    construccion: {
+      nombre: "Constructora / Arquitectura",
+      prospecting: "Con IA rastreamos registros de permisos de construcción, directorios de desarrolladores, cámaras de la industria y bases de empresas para encontrar quienes están planificando proyectos y necesitan un socio constructor o diseñador.",
+      icp: "Lo definimos contigo. Ejemplo: desarrolladores inmobiliarios medianos, empresas que renuevan oficinas o locales, y familias que construyen o remodelan — según tu especialidad y ticket.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Empresas con permisos de construcción activos", "Desarrolladores en tu zona de operación", "Corporativos que remodelan periódicamente", "Arquitectos y despachos que subcontratan"] },
+        { label: "CONTENIDO Y BRAND", items: ["Edición de fotos y videos del portafolio", "Diseño de piezas por tipo de proyecto", "Materiales de renders y visualizaciones", "Identidad visual de la constructora"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["Google Ads por búsquedas de proyecto y zona", "LinkedIn Ads para desarrolladores y corporativos", "Retargeting a visitantes del portafolio", "Campañas de servicios específicos (remodelación, obra blanca, etc.)"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Secuencia de primer contacto a cotización enviada", "Emails de seguimiento de propuesta", "Reactivación de proyectos que no cerraron", "Secuencia de objeción por precio o plazo"] },
+      ],
+      metrics: [{ val:"-30%", label:"Costo por lead" }, { val:"2–4%", label:"CTR campañas" }, { val:"+40%", label:"Propuestas desde digital" }, { val:"2 días", label:"Entrega ads y correos" }]
+    },
+    b2b: {
+      nombre: "Agencia / Servicios B2B",
+      prospecting: "Con IA buscamos en LinkedIn, registros mercantiles y directorios de industria para encontrar a los tomadores de decisión — directores, gerentes de marketing, CEOs — de empresas que necesitan exactamente lo que tú ofreces.",
+      icp: "Lo definimos contigo por industria objetivo, tamaño de empresa y perfil del tomador de decisión. Sin ICP claro en B2B, el ciclo de venta se alarga innecesariamente.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Listas de tomadores de decisión por cargo", "Empresas segmentadas por industria y tamaño", "Contactos de LinkedIn verificados", "Prospectos de competidores con pain points conocidos"] },
+        { label: "CONTENIDO Y BRAND", items: ["Diseño de casos de éxito con resultados medibles", "Piezas de autoridad por área de servicio", "Perfil visual y credenciales del equipo", "Materiales de proceso y metodología"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["LinkedIn Ads por cargo, empresa e industria", "Google Search por servicios y problemas específicos", "Retargeting a visitantes de páginas de servicio", "Campañas de lead magnet con contenido de valor"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Secuencia en frío a reunión agendada", "Emails de objeción y prueba social", "Seguimiento a propuestas sin respuesta", "Reactivación de prospectos a 30/60/90 días"] },
+      ],
+      metrics: [{ val:"-35%", label:"Ciclo de venta" }, { val:"2–4%", label:"CTR campañas" }, { val:"+60%", label:"Reuniones desde digital" }, { val:"2 días", label:"Entrega ads y correos" }]
+    },
+    automotriz: {
+      nombre: "Automotriz / Concesionario",
+      prospecting: "Con IA rastreamos compradores en etapa de búsqueda activa de vehículos, empresas que renuevan flotillas y propietarios de autos con antigüedad de compra que indica intención de cambio — usando datos públicos y comportamiento digital.",
+      icp: "Lo definimos contigo. Ejemplo: profesionales de 30–55 años con capacidad de crédito que buscan cambiar de auto en los próximos 3–6 meses; o empresas con flotilla que renuevan cada 2–3 años.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Compradores en etapa activa de búsqueda", "Empresas con flotilla para renovación", "Propietarios de autos con más de 4 años de antigüedad", "Prospectos de concesionarios de la competencia"] },
+        { label: "CONTENIDO Y BRAND", items: ["Edición de fotos y videos de los modelos", "Diseño de comparativas y argumentarios visuales", "Piezas de financiamiento y facilidades", "Materiales de lanzamiento y temporada"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["Google Ads por modelo, zona y condición (nuevo/seminuevo)", "Lead ads con cotización instantánea", "Retargeting a visitantes de páginas de modelo", "Campañas de flotilla a empresas"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Secuencia de cotización a cita en agencia", "Emails de objeción (precio, financiamiento, plazo)", "Seguimiento a leads que visitaron pero no compraron", "Reactivación de prospectos fríos con oferta de temporada"] },
+      ],
+      metrics: [{ val:"-30%", label:"Costo por lead" }, { val:"+45%", label:"Citas desde digital" }, { val:"2–4%", label:"CTR" }, { val:"2 días", label:"Entrega ads y correos" }]
+    },
+    inmobiliaria: {
+      nombre: "Inmobiliaria / Desarrolladora",
+      prospecting: "Con IA rastreamos portales inmobiliarios, LinkedIn, registros públicos y bases de datos abiertas para encontrar correos y datos de constructoras, agentes, inversionistas y compradores potenciales en tu país — sin comprar listas.",
+      icp: "Lo definimos y optimizamos contigo. Ejemplo: compradores con capacidad de inversión de 35–60 años, familias que buscan segunda propiedad, inversionistas buscando plusvalía.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Contactos de inversionistas y compradores activos", "Agentes y constructoras en tu mercado", "Empresas buscando oficinas o locales", "Prospectos por zona y perfil de inversión"] },
+        { label: "CONTENIDO Y BRAND", items: ["Edición de fotos y videos del proyecto", "Diseño de piezas para redes y campañas", "Gráficos de comparativas y plusvalía", "Identidad visual del desarrollo"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["Retargeting a visitantes del sitio", "Lead ads en Meta con formulario integrado", "Google Ads por búsquedas de inversión y zona", "Campañas de preventa y lanzamiento"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Cierre post-registro o visita", "Emails de objeción y prueba social", "Reactivación de prospectos que no cerraron", "Urgencia para preventa o últimas unidades"] },
+      ],
+      metrics: [{ val:"2–4%", label:"CTR" }, { val:"-30%", label:"Costo por lead" }, { val:"3x", label:"ROAS mín." }, { val:"2 días", label:"Ads y correos listos" }]
+    },
+    restaurante: {
+      nombre: "Restaurante / Food & Beverage",
+      prospecting: "Con IA buscamos empresas, oficinas y negocios en tu radio de influencia. Encontramos correos de directivos, coordinadores de eventos y responsables de compras — los que deciden dónde comer y dónde hacer sus eventos.",
+      icp: "Lo definimos contigo. Ejemplo: personas de 25–50 años en un radio de 5–15 km, corporativos que piden catering, grupos que organizan eventos.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Empresas y oficinas en tu radio de influencia", "Coordinadores de eventos y celebraciones", "Responsables de compras B2B de alimentos", "Comunidades gastronómicas en tu zona"] },
+        { label: "CONTENIDO Y BRAND", items: ["Edición de fotos y videos que ya tienes", "Reels editados para redes y ads", "Menús digitales con diseño de marca", "Piezas de temporada y fechas especiales"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["Ads locales por radio geográfico", "Ofertas de temporada y eventos", "Campañas de reservaciones directas", "Catering a empresas cercanas"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Primera visita a reserva confirmada", "Oferta por tiempo limitado", "Reactivación de clientes que no volvieron", "Cierre para grupos y eventos"] },
+      ],
+      metrics: [{ val:"+40%", label:"Ocupación horas valle" }, { val:"3–5%", label:"CTR local" }, { val:"-25%", label:"No-shows" }, { val:"2 días", label:"Ads y correos listos" }]
+    },
+    clinica: {
+      nombre: "Clínica / Salud",
+      prospecting: "Con IA buscamos en directorios médicos, registros de empresas y bases públicas para encontrar coordinadores de salud corporativa, empresas que contratan medicina de empresa y pacientes potenciales en tu zona.",
+      icp: "Lo definimos contigo. Ejemplo: pacientes en un radio de 15 km por especialidad, empresas que contratan medicina corporativa, aseguradoras buscando proveedores.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Pacientes potenciales por especialidad y zona", "Empresas para medicina corporativa", "Aseguradoras buscando proveedores de red", "Prospectos de clínicas sin presencia digital"] },
+        { label: "CONTENIDO Y BRAND", items: ["Edición de fotos y videos de la clínica", "Diseño de contenido educativo por especialidad", "Perfil visual de cada médico", "Piezas de campañas estacionales"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["Lead ads por especialidad y zona", "Campañas estacionales (gripe, vacunas, chequeos)", "Google Ads por síntomas y búsquedas locales", "Medicina corporativa a empresas"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Primer contacto a cita confirmada", "Objeción para pacientes indecisos", "Reactivación de leads que no agendaron", "Cierre para medicina corporativa"] },
+      ],
+      metrics: [{ val:"-25%", label:"Citas no asistidas" }, { val:"+35%", label:"Pacientes nuevos digital" }, { val:"2–4%", label:"CTR" }, { val:"2 días", label:"Ads y correos listos" }]
+    },
+    hotel: {
+      nombre: "Hotel / Hospitalidad",
+      prospecting: "Con IA rastreamos agencias de viaje, coordinadoras de eventos, empresas con viajes frecuentes y portales de turismo para encontrar a quienes deciden dónde hospedar, dónde hacer retiros y dónde organizar eventos.",
+      icp: "Lo definimos contigo. Ejemplo: viajeros de negocios recurrentes, turistas de 28–55 años, coordinadoras de eventos corporativos y bodas.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Empresas con viajeros frecuentes", "Coordinadoras de eventos y bodas", "Agencias de viaje y operadoras", "Prospectos que buscaron tu destino online"] },
+        { label: "CONTENIDO Y BRAND", items: ["Edición de fotos y videos del hotel", "Diseño de paquetes y promociones visuales", "Piezas de experiencias y destino", "Materiales para salones de eventos"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["Google Hotel Ads y Search", "Campañas de temporada alta y baja", "Retargeting a buscadores y visitantes", "Convenios corporativos B2B"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Prospecto a reserva confirmada", "Oferta para fechas con baja ocupación", "Reactivación de huéspedes que no repitieron", "Cierre para grupos y eventos"] },
+      ],
+      metrics: [{ val:"+25%", label:"Ocupación temporada baja" }, { val:"+18%", label:"RevPAR" }, { val:"3x", label:"ROAS mín." }, { val:"2 días", label:"Ads y correos listos" }]
+    },
+    despacho: {
+      nombre: "Despacho / Legal / Contable",
+      prospecting: "Con IA buscamos en LinkedIn, registros mercantiles y bases públicas para encontrar directores, CFOs y responsables legales o financieros — los que toman la decisión de contratar.",
+      icp: "Lo definimos contigo. Ejemplo: directores y CFOs de empresas medianas que necesitan servicios legales, contables o de consultoría; startups que requieren estructura.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Tomadores de decisión por cargo y sector", "Empresas por tamaño y tipo de necesidad", "Startups en etapa de crecimiento", "Empresas insatisfechas con su proveedor actual"] },
+        { label: "CONTENIDO Y BRAND", items: ["Diseño de casos de éxito anonimizados", "Piezas de autoridad por área de práctica", "Perfil visual del equipo", "Identidad que transmite confianza y especialidad"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["LinkedIn Ads por cargo y sector", "Google Search por servicios específicos", "Campañas de temporada fiscal o regulatoria", "Lead ads con contenido de valor como gancho"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Primer contacto a propuesta enviada", "Objeción y prueba social", "Seguimiento frío a 30/60/90 días", "Reactivación de clientes que no renovaron"] },
+      ],
+      metrics: [{ val:"-35%", label:"Costo por lead" }, { val:"-20%", label:"Ciclo de venta" }, { val:"2–4%", label:"CTR" }, { val:"2 días", label:"Ads y correos listos" }]
+    },
+    retail: {
+      nombre: "Tienda Física / Retail",
+      prospecting: "Con IA buscamos compradores frecuentes de tu categoría en tu zona, empresas que compran en volumen y comunidades de tu nicho — usando datos públicos y comportamiento digital.",
+      icp: "Lo definimos contigo. Ejemplo: compradores recurrentes en tu categoría y zona, empresas que compran en volumen para sus operaciones o regalos corporativos.",
+      cols: [
+        { label: "BASE DE CLIENTES CON IA", items: ["Compradores de tu categoría en tu zona", "Empresas que compran en volumen", "Comunidades locales de tu nicho", "Prospectos de tiendas competidoras"] },
+        { label: "CONTENIDO Y BRAND", items: ["Edición de fotos y videos del producto", "Diseño de piezas para redes y campañas", "Contenido visual de estilo de vida", "Materiales para lanzamientos de SKUs"] },
+        { label: "CAMPAÑAS PAGADAS", items: ["Ads locales con radio geográfico preciso", "Campañas de temporada (Hot Sale, Buen Fin)", "Retargeting a visitantes", "Oferta flash y liquidaciones"] },
+        { label: "SECUENCIAS DE VENTA", items: ["Bienvenida con oferta de primera compra", "Reactivación de clientes que no volvieron", "Objeción para indecisos", "Urgencia para temporadas clave"] },
+      ],
+      metrics: [{ val:"3–5x", label:"ROAS" }, { val:"-30%", label:"Costo por cliente nuevo" }, { val:"2–4%", label:"CTR" }, { val:"2 días", label:"Ads y correos listos" }]
+    }
+  };
+
+  function renderCaso(key) {
+    const d = industrias[key];
+    const panel = document.getElementById('caso-panel');
+    panel.innerHTML = `
+      <div class="caso-intro">
+        <p class="caso-pre">ASÍ TRABAJA PLAYBOOKS PARA ${d.nombre.toUpperCase()}</p>
+        <p><strong>Con IA buscamos tus prospectos usando data pública —</strong> ${d.prospecting}</p>
+      </div>
+
+      <div class="icp-box">
+        <div class="icp-head">
+          <span class="icp-badge">ICP</span>
+          <span class="icp-def">${ICP_DEF}</span>
+        </div>
+        <p class="icp-desc"><strong>Lo definimos y optimizamos contigo</strong> — basado en tu historial, tu mercado y los datos reales de tu negocio. Ejemplo típico para ${d.nombre}: ${d.icp}</p>
+      </div>
+
+      <div class="caso-grid">
+        ${d.cols.map(col => `
+          <div class="caso-col">
+            <p class="col-label">${col.label}</p>
+            <ul>${col.items.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+        `).join('')}
+      </div>
+      <div style="border:1px solid rgba(202,255,0,0.2);border-radius:8px;padding:14px 20px;margin-bottom:12px;background:rgba(202,255,0,0.03);">
+        <p style="font-family:var(--ff-mono);font-size:10px;color:var(--lime);letter-spacing:0.1em;margin-bottom:4px;">INCLUIDO EN TU SUSCRIPCIÓN</p>
+        <p style="font-size:13px;color:var(--text);line-height:1.6;">Edición y optimización del material que ya tienes — fotos, videos, textos. Todo lo que ves arriba usa tu contenido existente.</p>
+      </div>
+      <p style="font-family:var(--ff-mono);font-size:10px;color:var(--muted);letter-spacing:0.08em;margin-bottom:12px;padding-left:4px;">* Ejemplos ilustrativos. Lo que construimos exactamente se define según tu negocio, objetivos y material disponible.</p>
+
+      <div class="caso-metrics">
+        ${d.metrics.map(m => `
+          <div class="caso-metric">
+            <div class="m-val">${m.val}</div>
+            <div class="m-label">${m.label}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    // re-trigger animation
+    panel.style.animation = 'none';
+    panel.offsetHeight;
+    panel.style.animation = '';
+  }
+
+  // Init
+  renderCaso('inmobiliaria');
+
+  // Button events
+  document.querySelectorAll('.ind-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ind-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCaso(btn.dataset.ind);
+    });
+  });
+  </script>
+</body>
+</html>
